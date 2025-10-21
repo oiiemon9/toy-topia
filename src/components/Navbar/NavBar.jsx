@@ -1,7 +1,11 @@
-import React from 'react';
-import { NavLink } from 'react-router';
+import React, { use } from 'react';
+import { Link, NavLink } from 'react-router';
+import { AuthContext } from '../../FirebaseContext/FirebaseContext';
+import { toast } from 'react-toastify';
 
 const NavBar = () => {
+  const { loginUser, authLoader, logout } = use(AuthContext);
+
   const navLinks = (
     <>
       <li>
@@ -26,6 +30,12 @@ const NavBar = () => {
       </li>
     </>
   );
+
+  const handelSignOut = () => {
+    logout()
+      .then(() => toast.success('Sign-out successful.'))
+      .catch((error) => toast.error(error.message));
+  };
 
   return (
     <div className="bg-base-100 shadow-sm">
@@ -62,7 +72,24 @@ const NavBar = () => {
           <ul className="menu menu-horizontal px-1 gap-2">{navLinks}</ul>
         </div>
         <div className="navbar-end">
-          <a className="btn">Button</a>
+          {authLoader ? (
+            ''
+          ) : (
+            <div className="flex items-center">
+              {loginUser ? (
+                <div>
+                  <p>{loginUser.email}</p>
+                  <button onClick={handelSignOut} className="btn btn-secondary">
+                    Log out
+                  </button>
+                </div>
+              ) : (
+                <Link to="login" className="btn">
+                  Login
+                </Link>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
