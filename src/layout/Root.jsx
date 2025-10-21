@@ -1,0 +1,22 @@
+import React from 'react';
+import NavBar from '../components/Navbar/NavBar';
+import { Outlet } from 'react-router';
+import Footer from '../components/Footer/Footer';
+
+const Root = () => {
+  return (
+    <div className="flex flex-col h-screen w-full">
+      <div>
+        <NavBar></NavBar>
+      </div>
+      <div className="flex-1">
+        <Outlet></Outlet>
+      </div>
+      <div>
+        <Footer></Footer>
+      </div>
+    </div>
+  );
+};
+
+export default Root;
