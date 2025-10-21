@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router';
 import Root from '../layout/Root';
 import Home from '../components/Home/Home';
 import Contact from '../components/Contact/Contact';
+import ToyInfo from '../components/ToyInfo/ToyInfo';
 
 export const Router = createBrowserRouter([
   {
@@ -15,6 +16,10 @@ export const Router = createBrowserRouter([
       {
         path: '/contact',
         Component: Contact,
+      },
+      {
+        path: '/toys/:id',
+        Component: ToyInfo,
       },
     ],
   },

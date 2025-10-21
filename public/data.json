@@ -1,0 +1,122 @@
+[
+  {
+    "toyId": 1,
+    "toyName": "Lego Classic Bricks",
+    "sellerName": "Toys R Us Local",
+    "sellerEmail": "contact@toysruslocal.com",
+    "price": 49.99,
+    "rating": 4.7,
+    "availableQuantity": 75,
+    "description": "A timeless set of colorful Lego bricks that encourages creativity and problem-solving. Kids can build anything they imagine, from houses to vehicles.",
+    "pictureURL": "https://i.ibb.co.com/s9fTJsrY/download-1.png",
+    "subCategory": "Building Blocks"
+  },
+  {
+    "toyId": 2,
+    "toyName": "Hot Wheels Track Builder",
+    "sellerName": "PlayZone",
+    "sellerEmail": "support@playzone.com",
+    "price": 29.99,
+    "rating": 4.5,
+    "availableQuantity": 120,
+    "description": "A customizable track set for high-speed car racing fun. Includes multiple track pieces and a Hot Wheels car for endless configurations.",
+    "pictureURL": "https://i.ibb.co.com/BKqYG3Zw/download-4.png",
+    "subCategory": "Toy Vehicles"
+  },
+  {
+    "toyId": 3,
+    "toyName": "Barbie Dreamhouse",
+    "sellerName": "KidsWorld",
+    "sellerEmail": "info@kidsworld.com",
+    "price": 199.99,
+    "rating": 4.8,
+    "availableQuantity": 30,
+    "description": "A multi-story dollhouse with interactive features like lights, sounds, and a working elevator. Perfect for imaginative role-play.",
+    "pictureURL": "https://i.ibb.co.com/HTtspCX4/download-3.png",
+    "subCategory": "Dolls & Playsets"
+  },
+  {
+    "toyId": 4,
+    "toyName": "Nerf Elite Blaster",
+    "sellerName": "ToyHaven",
+    "sellerEmail": "sales@toyhaven.com",
+    "price": 34.99,
+    "rating": 4.6,
+    "availableQuantity": 90,
+    "description": "A high-performance foam dart blaster for action-packed battles. Comes with 12 darts and a rapid-fire mechanism.",
+    "pictureURL": "https://i.ibb.co.com/1J71GswM/download-5.png",
+    "subCategory": "Action Toys"
+  },
+  {
+    "toyId": 5,
+    "toyName": "Melissa & Doug Wooden Puzzle",
+    "sellerName": "EduPlay",
+    "sellerEmail": "contact@eduplay.com",
+    "price": 19.99,
+    "rating": 4.4,
+    "availableQuantity": 150,
+    "description": "A colorful wooden puzzle set designed to develop problem-solving and fine motor skills. Features animal shapes for young learners.",
+    "pictureURL": "https://i.ibb.co.com/LzJdGcVc/download-6.png",
+    "subCategory": "Puzzles"
+  },
+  {
+    "toyId": 6,
+    "toyName": "VTech Interactive Learning Tablet",
+    "sellerName": "TechTots",
+    "sellerEmail": "support@techtots.com",
+    "price": 39.99,
+    "rating": 4.7,
+    "availableQuantity": 60,
+    "description": "An educational tablet for kids with interactive games and activities to teach letters, numbers, and basic coding concepts.",
+    "pictureURL": "https://i.ibb.co.com/8gCj6rYz/download-7.png",
+    "subCategory": "Electronic Toys"
+  },
+  {
+    "toyId": 7,
+    "toyName": "Play-Doh Creativity Kit",
+    "sellerName": "CraftyKids",
+    "sellerEmail": "info@craftykids.com",
+    "price": 24.99,
+    "rating": 4.5,
+    "availableQuantity": 200,
+    "description": "A vibrant set of Play-Doh with molds and tools to spark creativity. Safe and non-toxic for endless sculpting fun.",
+    "pictureURL": "https://i.ibb.co.com/2233F4X/download-9.png",
+    "subCategory": "Arts & Crafts"
+  },
+  {
+    "toyId": 8,
+    "toyName": "Fisher-Price Laugh & Learn Puppy",
+    "sellerName": "BabyJoy",
+    "sellerEmail": "contact@babyjoy.com",
+    "price": 29.99,
+    "rating": 4.8,
+    "availableQuantity": 80,
+    "description": "A plush puppy that sings songs and teaches numbers, colors, and body parts. Ideal for toddlers’ early learning.",
+    "pictureURL": "https://i.ibb.co.com/67mPPgZZ/download-10.png",
+    "subCategory": "Educational Toys"
+  },
+  {
+    "toyId": 9,
+    "toyName": "Crayola Inspiration Art Case",
+    "sellerName": "ArtSmart",
+    "sellerEmail": "support@artsmart.com",
+    "price": 27.99,
+    "rating": 4.6,
+    "availableQuantity": 110,
+    "description": "A portable art set with crayons, markers, and colored pencils. Encourages kids to explore their artistic talents.",
+    "pictureURL": "https://i.ibb.co.com/nMGjdqjT/download-11.png",
+    "subCategory": "Arts & Crafts"
+  },
+  {
+    "toyId": 10,
+    "toyName": "Paw Patrol Rescue Vehicles",
+    "sellerName": "ToyTrove",
+    "sellerEmail": "sales@toytrove.com",
+    "price": 44.99,
+    "rating": 4.7,
+    "availableQuantity": 65,
+    "description": "A set of Paw Patrol-themed vehicles with action figures for adventurous rescue missions. Great for imaginative play.",
+    "pictureURL": "https://i.ibb.co.com/Xk6CYH71/download-12.png",
+    "subCategory": "Action Figures"
+  }
+]
