@@ -45,7 +45,10 @@ const Profile = () => {
               <img
                 className="h-full w-full object-cover rounded bg-gray-200"
                 src={photoURL || blackProfile}
-                alt=""
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = blackProfile;
+                }}
               />
             </div>
             <h2 className="text-xl font-bold">{displayName}</h2>

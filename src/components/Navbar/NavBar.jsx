@@ -3,6 +3,8 @@ import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../../FirebaseContext/FirebaseContext';
 import { toast } from 'react-toastify';
 
+import blackProfile from '../../assets/download (13).png';
+
 const NavBar = () => {
   const { loginUser, authLoader, logout } = use(AuthContext);
 
@@ -100,16 +102,20 @@ const NavBar = () => {
             <div className="flex items-center">
               {loginUser ? (
                 <div className="flex items-center gap-5">
-                  <div
+                  <Link
+                    to="/profile"
                     className="w-16 h-16 tooltip tooltip-bottom bg-gray-100 rounded-full p-1  border border-gray-200 hover:bg-gray-200 hover:border-gray-300"
                     data-tip={loginUser.displayName}
                   >
                     <img
                       className="h-full w-full rounded-full object-cover cursor-pointer"
-                      src={loginUser.photoURL}
-                      alt=""
+                      src={loginUser.photoURL || blackProfile}
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = blackProfile;
+                      }}
                     />
-                  </div>
+                  </Link>
                   <button onClick={handelSignOut} className="btn btn-secondary">
                     Log out
                   </button>
