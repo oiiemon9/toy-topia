@@ -14,7 +14,10 @@ const NavBar = () => {
         <NavLink
           to="/"
           className={({ isActive }) =>
-            `${isActive && 'bg-green-600 text-white'} `
+            `${
+              isActive &&
+              'bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white'
+            } `
           }
         >
           Home
@@ -24,7 +27,10 @@ const NavBar = () => {
         <NavLink
           to="/contact"
           className={({ isActive }) =>
-            `${isActive && 'bg-green-600 text-white'} `
+            `${
+              isActive &&
+              'bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white'
+            } `
           }
         >
           Contact
@@ -34,7 +40,10 @@ const NavBar = () => {
         <NavLink
           to="/card"
           className={({ isActive }) =>
-            `${isActive && 'bg-green-600 text-white'} `
+            `${
+              isActive &&
+              'bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white'
+            } `
           }
         >
           Card
@@ -45,10 +54,13 @@ const NavBar = () => {
           <NavLink
             to="/profile"
             className={({ isActive }) =>
-              `${isActive && 'bg-green-600 text-white'} `
+              `${
+                isActive &&
+                'bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white'
+              } `
             }
           >
-            Profile
+            My Profile
           </NavLink>
         </li>
       )}
@@ -116,7 +128,10 @@ const NavBar = () => {
                       }}
                     />
                   </Link>
-                  <button onClick={handelSignOut} className="btn btn-secondary">
+                  <button
+                    onClick={handelSignOut}
+                    className="btn bg-red-800 text-white"
+                  >
                     Log out
                   </button>
                 </div>

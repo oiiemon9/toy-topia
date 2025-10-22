@@ -39,25 +39,51 @@ const Profile = () => {
   return (
     <div className="max-w-[1440px] px-2  py-10 mx-auto">
       <div className="flex justify-center">
-        <div className="bg-white p-5 rounded-2xl border border-gray-300 max-w-3xl w-full">
+        <div className="bg-white rounded-2xl border border-gray-300 max-w-3xl w-full overflow-hidden">
           <div className="flex flex-col items-center gap-2">
-            <div className="w-24 h-24">
-              <img
-                className="h-full w-full object-cover rounded bg-gray-200"
-                src={photoURL || blackProfile}
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = blackProfile;
-                }}
-              />
+            <div className="relative flex w-full justify-center items-center h-64">
+              <div className="z-10 flex items-center gap-5">
+                <div className="w-28 h-28 p-2 bg-gray-200 rounded">
+                  <img
+                    className="h-full w-full object-cover rounded "
+                    src={photoURL || blackProfile}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = blackProfile;
+                    }}
+                  />
+                </div>
+                <div className="space-y-10 text-center">
+                  <div className="text-white">
+                    <h2 className="text-xl font-bold">{displayName}</h2>
+                    <h2 className="">Email: {email || 'null'}</h2>
+                  </div>
+                  <div>
+                    <h2 className="">Phone: 0185556554 </h2>
+                    <h2 className="">Gender: Male </h2>
+                    <h2 className="">Address: 152/2, Dhaka | bangladesh </h2>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] h-32 w-full absolute top-0"></div>
             </div>
-            <h2 className="text-xl font-bold">{displayName}</h2>
-            <h2 className="">Email: {email || 'null'}</h2>
+
             <div className="divider"></div>
 
-            <button onClick={handelEdit} className="btn w-fit">
-              Edit profile
-            </button>
+            <div>
+              <button
+                onClick={handelEdit}
+                className="btn w-fit bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] text-white"
+              >
+                Edit profile
+              </button>
+              <button className="btn w-fit bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] text-white">
+                Password reset
+              </button>
+              <button className="btn w-fit bg-red-800 text-white">
+                Log out
+              </button>
+            </div>
             <div className="">
               <form onSubmit={handelUpade}>
                 <fieldset

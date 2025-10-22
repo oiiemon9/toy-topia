@@ -211,7 +211,7 @@ const Registration = () => {
                         {loader && (
                           <span className="loading loading-spinner text-secondary"></span>
                         )}{' '}
-                        Login
+                        Registration
                       </button>
                     </div>
                   </form>
