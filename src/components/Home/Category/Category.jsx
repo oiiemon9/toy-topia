@@ -6,11 +6,12 @@ const Category = ({ toysData }) => {
 
   useEffect(() => {
     const category = () => {
-      const categoryArray = data.map((res) => res.subCategory);
+      const categoryArray = data.map((res) => res);
       setSubCategory(categoryArray);
     };
     return () => category();
   }, []);
+  console.log(subCategory);
   return (
     <div className="max-w-[1440px] mx-auto px-2 mt-20">
       <div className="flex flex-col items-center justify-center ">
@@ -26,12 +27,12 @@ const Category = ({ toysData }) => {
               <div className="w-16 h-16">
                 <img
                   className="h-full w-full  rounded-full object-contain"
-                  src="https://i.ibb.co.com/s9fTJsrY/download-1.png"
+                  src={result.categoryImg}
                   alt=""
                 />
               </div>
-              <button className="text-lg font-semibold font-bold hover:bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] hover:text-transparent bg-clip-text  cursor-pointer">
-                {result}
+              <button className="text-lg font-semibold  hover:bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] hover:text-transparent bg-clip-text  cursor-pointer">
+                {result.subCategory}
               </button>
             </div>
           </div>

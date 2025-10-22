@@ -1,10 +1,28 @@
-import React from 'react';
+import { Rating } from '@smastrom/react-rating';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import '@smastrom/react-rating/style.css';
+import { TbListDetails } from 'react-icons/tb';
 
 const Toy = ({ toy }) => {
-  const { pictureURL, toyName, rating, availableQuantity, price, toyId } = toy;
+  const {
+    pictureURL,
+    toyName,
+    rating,
+    availableQuantity,
+    price,
+    toyId,
+    discount,
+  } = toy;
+  const [offerPrice, setOfferPrice] = useState();
+
+  useEffect(() => {
+    const discountPrice = (price * discount) / 100;
+    const newPrice = price - discountPrice;
+    setOfferPrice(newPrice.toFixed(2));
+  }, []);
   return (
-    <div className="card bg-base-100 shadow-sm">
+    <div className="card bg-base-100 shadow-sm relative">
       <figure className="w-full h-96 px-5 pt-5">
         <img
           src={pictureURL}
@@ -13,17 +31,44 @@ const Toy = ({ toy }) => {
         />
       </figure>
       <div className="card-body">
-        <h2 className="card-title">{toyName}</h2>
-        <p>{rating}</p>
-        <p>{availableQuantity}</p>
-        <p>{price}</p>
+        <h2 className="card-title text-xl">{toyName}</h2>
+        <div className="flex items-center">
+          <Rating style={{ maxWidth: 130 }} value={rating} readOnly />
+          <p>({rating})</p>
+        </div>
+        <div className="badge badge-soft badge-primary">
+          Available Q: {availableQuantity}
+        </div>
+
+        {discount ? (
+          <div className="flex  gap-2">
+            <div>
+              <p className="text-lg text-gray-400 font-bold line-through w-fit">
+                ${price}
+              </p>
+            </div>
+            <p className="text-2xl font-bold">${offerPrice}</p>
+          </div>
+        ) : (
+          <p className="text-2xl font-bold">${price}</p>
+        )}
 
         <div className="card-actions justify-end">
-          <Link to={`/toys/${toyId}`} className="btn btn-primary">
-            View More...
+          <Link
+            to={`/toys/${toyId}`}
+            className="btn bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white rounded-2xl h-12 "
+          >
+            <TbListDetails className="text-2xl" /> View More
           </Link>
         </div>
       </div>
+      {discount ? (
+        <p className="bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] text-white font-semibold  px-4 py-1 rounded-s-full absolute right-0 top-5 shadow-lg">
+          {discount} OFF 🎉
+        </p>
+      ) : (
+        ''
+      )}
     </div>
   );
 };

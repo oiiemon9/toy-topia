@@ -6,12 +6,15 @@ import { RouterProvider } from 'react-router';
 import { Router } from './Router/Router.jsx';
 import FirebaseContext from './FirebaseContext/FirebaseContext.jsx';
 import { ToastContainer } from 'react-toastify';
+import CardContext from './CardContext/CardContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <FirebaseContext>
-      <RouterProvider router={Router}></RouterProvider>
-      <ToastContainer />
+      <CardContext>
+        <RouterProvider router={Router}></RouterProvider>
+        <ToastContainer />
+      </CardContext>
     </FirebaseContext>
   </StrictMode>
 );

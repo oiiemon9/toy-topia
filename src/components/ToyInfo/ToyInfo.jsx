@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import Loading from '../Loading/Loading';
 import { Rating } from '@smastrom/react-rating';
 import '@smastrom/react-rating/style.css';
 import { toast } from 'react-toastify';
 import blackimg from '../../assets/download (13).png';
+import { CardDataContext } from '../../CardContext/CardContext';
 
 const ToyInfo = () => {
   const { id } = useParams();
@@ -12,6 +13,7 @@ const ToyInfo = () => {
   const [loader, setLoader] = useState(false);
   const [rating, setRating] = useState();
   const [review, setReview] = useState([]);
+  const { toyId, setToyId } = use(CardDataContext);
   useEffect(() => {
     setLoader(true);
     const dataLoad = async () => {
@@ -51,7 +53,17 @@ const ToyInfo = () => {
     form.reset();
     setRating(0);
   };
-  console.log(review);
+  const handelAddCard = () => {
+    const added = toyId.some((tid) => parseInt(tid) === parseInt(id));
+    if (added) {
+      toast.error('Already Added');
+      return;
+    }
+    const newIdArray = [...toyId, toy.toyId];
+    setToyId(newIdArray);
+    toast.success(`${toy.toyName} add to card`);
+  };
+
   return (
     <div className="max-w-[1440px] mx-auto px-2 my-10">
       {loader ? (
@@ -111,7 +123,10 @@ const ToyInfo = () => {
 
                 <p className="text-4xl font-semibold">${toy?.price}</p>
                 <div>
-                  <button className="btn bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-lg text-white max-w-40 w-full">
+                  <button
+                    onClick={handelAddCard}
+                    className="btn bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-lg text-white max-w-40 w-full"
+                  >
                     Add To Card
                   </button>
                 </div>
