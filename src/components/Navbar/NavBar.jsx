@@ -39,7 +39,7 @@ const NavBar = () => {
 
   return (
     <div className="bg-base-100 shadow-sm">
-      <div className="navbar  max-w-[1440px] mx-auto px-2">
+      <div className="navbar  max-w-[1440px] mx-auto px-2 h-20">
         <div className="navbar-start">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -77,8 +77,17 @@ const NavBar = () => {
           ) : (
             <div className="flex items-center">
               {loginUser ? (
-                <div>
-                  <p>{loginUser.email}</p>
+                <div className="flex items-center gap-5">
+                  <div
+                    className="w-16 h-16 tooltip tooltip-bottom bg-gray-100 rounded-full p-1  border border-gray-200 hover:bg-gray-200 hover:border-gray-300"
+                    data-tip={loginUser.displayName}
+                  >
+                    <img
+                      className="h-full w-full rounded-full object-cover cursor-pointer"
+                      src={loginUser.photoURL}
+                      alt=""
+                    />
+                  </div>
                   <button onClick={handelSignOut} className="btn btn-secondary">
                     Log out
                   </button>

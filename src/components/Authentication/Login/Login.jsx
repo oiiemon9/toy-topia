@@ -1,7 +1,55 @@
-import React from 'react';
-import { Link } from 'react-router';
+import React, { use, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router';
+import { AuthContext } from '../../../FirebaseContext/FirebaseContext';
 
 const Login = () => {
+  const {
+    registrationWithEmail,
+    profileUpdate,
+    setLoginUser,
+    googleLogin,
+    loginEmail,
+    setPasswordREmail,
+  } = use(AuthContext);
+  const emailRef = useRef();
+  const navigate = useNavigate();
+  const [loader, setLoader] = useState(false);
+  const [error, setError] = useState('');
+
+  const handelLoginWithGoogle = async () => {
+    try {
+      const result = await googleLogin();
+      const userData = result.user;
+      if (userData) {
+        setLoginUser(userData);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+  const handelLoginEmail = async (e) => {
+    e.preventDefault();
+    setLoader(true);
+    setError('');
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+
+    try {
+      const result = await loginEmail(email, password);
+      const user = result.user;
+      setLoginUser(user);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoader(false);
+    }
+  };
+  const handelForget = () => {
+    const email = emailRef;
+    setPasswordREmail(email.current.value);
+    navigate('/password-reset');
+  };
   return (
     <div className="bg-linear-to-bl from-blue-100">
       <div className="max-w-[1440px] px-2  py-10 mx-auto">
@@ -32,7 +80,10 @@ const Login = () => {
                 </div>
 
                 <div className="mt-5">
-                  <button className="btn bg-white text-black border-[#e5e5e5] w-full">
+                  <button
+                    onClick={handelLoginWithGoogle}
+                    className="btn bg-white text-black border-[#e5e5e5] w-full"
+                  >
                     <svg
                       aria-label="Google logo"
                       width="16"
@@ -67,31 +118,49 @@ const Login = () => {
                     Or
                   </div>
 
-                  <div className=" space-y-3">
-                    <fieldset className="fieldset">
-                      <label className="label">Email</label>
-                      <input
-                        type="email"
-                        className="input w-full py-6"
-                        placeholder="Email"
-                      />
-                      <label className="label">Password</label>
-                      <input
-                        type="password"
-                        className="input w-full p-6"
-                        placeholder="Password"
-                      />
-                    </fieldset>
-                  </div>
+                  <form onSubmit={handelLoginEmail}>
+                    <div className=" space-y-3">
+                      <fieldset className="fieldset">
+                        <label className="label">Email</label>
+                        <input
+                          type="email"
+                          className="input w-full py-6"
+                          placeholder="Email"
+                          name="email"
+                          ref={emailRef}
+                        />
+                        <label className="label">Password</label>
+                        <input
+                          type="password"
+                          className="input w-full p-6"
+                          placeholder="Password"
+                          name="password"
+                        />
+                      </fieldset>
+                    </div>
+                    <div>
+                      <button
+                        onClick={handelForget}
+                        className="link link-hover"
+                        type="button"
+                      >
+                        Forgot password?
+                      </button>
+                    </div>
 
-                  <div className="mt-5">
-                    <button
-                      type="submit"
-                      className="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-hidden focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none"
-                    >
-                      Login
-                    </button>
-                  </div>
+                    <div className="mt-5">
+                      <button
+                        type="submit"
+                        className="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 focus:outline-hidden focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none"
+                      >
+                        {loader && (
+                          <span className="loading loading-spinner text-secondary"></span>
+                        )}{' '}
+                        Login
+                      </button>
+                    </div>
+                  </form>
+                  <p className="text-sm text-red-600">{error}</p>
                 </div>
               </div>
             </div>

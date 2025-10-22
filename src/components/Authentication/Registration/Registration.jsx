@@ -4,7 +4,7 @@ import { AuthContext } from '../../../FirebaseContext/FirebaseContext';
 import { toast } from 'react-toastify';
 
 const Registration = () => {
-  const { registrationWithEmail, profileUpdate, setLoginUser } =
+  const { registrationWithEmail, profileUpdate, setLoginUser, googleLogin } =
     use(AuthContext);
   const [error, setError] = useState('');
   const [loader, setLoader] = useState(false);
@@ -36,6 +36,19 @@ const Registration = () => {
       setLoader(false);
     }
   };
+
+  const handelLoginWithGoogle = async () => {
+    try {
+      const result = await googleLogin();
+      const userData = result.user;
+      if (userData) {
+        setLoginUser(userData);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
   return (
     <div className="bg-linear-to-bl from-blue-100">
       <div className="max-w-[1440px] px-2  py-10 mx-auto">
@@ -59,7 +72,10 @@ const Registration = () => {
                 </div>
 
                 <div className="mt-5">
-                  <button className="btn bg-white text-black border-[#e5e5e5] w-full">
+                  <button
+                    onClick={handelLoginWithGoogle}
+                    className="btn bg-white text-black border-[#e5e5e5] w-full"
+                  >
                     <svg
                       aria-label="Google logo"
                       width="16"
