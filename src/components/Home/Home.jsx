@@ -5,13 +5,14 @@ import Slider from './Slider/Slider';
 import Category from './Category/Category';
 
 const toysData = fetch('/data.json').then((res) => res.json());
+const toysDataPromises = fetch('/data.json').then((res) => res.json());
 
 const Home = () => {
   return (
     <div>
       <Slider></Slider>
       <Suspense fallback={<Loading></Loading>}>
-        <Category toysData={toysData}></Category>
+        <Category toysDataPromises={toysDataPromises}></Category>
       </Suspense>
 
       <Suspense fallback={<Loading></Loading>}>

@@ -27,12 +27,13 @@ const ToyInfo = () => {
           setToy(currentData);
         }
       } catch (error) {
-        console.log(error);
+        toast.error(error.message);
       } finally {
         setLoader(false);
       }
     };
-    return () => dataLoad();
+    dataLoad();
+    return;
   }, []);
 
   const handelRating = (e) => {

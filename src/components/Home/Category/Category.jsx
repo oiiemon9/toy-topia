@@ -1,7 +1,7 @@
 import React, { use, useEffect, useState } from 'react';
 
-const Category = ({ toysData }) => {
-  const data = use(toysData);
+const Category = ({ toysDataPromises }) => {
+  const data = use(toysDataPromises);
   const [subCategory, setSubCategory] = useState([]);
 
   useEffect(() => {
@@ -9,9 +9,10 @@ const Category = ({ toysData }) => {
       const categoryArray = data.map((res) => res);
       setSubCategory(categoryArray);
     };
-    return () => category();
+    category();
+    return;
   }, []);
-  console.log(subCategory);
+
   return (
     <div className="max-w-[1440px] mx-auto px-2 mt-20">
       <div className="flex flex-col items-center justify-center ">
@@ -28,7 +29,6 @@ const Category = ({ toysData }) => {
                 <img
                   className="h-full w-full  rounded-full object-contain"
                   src={result.categoryImg}
-                  alt=""
                 />
               </div>
               <button className="text-lg font-semibold  hover:bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] hover:text-transparent bg-clip-text  cursor-pointer">
