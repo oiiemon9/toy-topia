@@ -1,13 +1,16 @@
 import React, { use, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../../../FirebaseContext/FirebaseContext';
 import { toast } from 'react-toastify';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const Registration = () => {
   const { registrationWithEmail, profileUpdate, setLoginUser, googleLogin } =
     use(AuthContext);
   const [error, setError] = useState('');
   const [loader, setLoader] = useState(false);
+  const [show, setShow] = useState(false);
+  const navigate = useNavigate();
   const handelRegistration = async (e) => {
     e.preventDefault();
     setLoader(true);
@@ -17,6 +20,20 @@ const Registration = () => {
     const photoURL = form.photo.value;
     const email = form.email.value;
     const password = form.password.value;
+    if (password.length < 6) {
+      setLoader(false);
+      return setError('Password must be at least 6 characters long!');
+    }
+    const uppercase = /[A-Z]/;
+    if (!uppercase.test(password)) {
+      setLoader(false);
+      return setError('Password must contain at least one uppercase letter!');
+    }
+    const lowercase = /[a-z]/;
+    if (!lowercase.test(password)) {
+      setLoader(false);
+      return setError('Password must contain at least one lowercase letter!');
+    }
     const info = {
       displayName,
       photoURL,
@@ -25,10 +42,11 @@ const Registration = () => {
       const registration = await registrationWithEmail(email, password);
       const tryUser = registration.user;
       if (tryUser) {
-        profileUpdate(tryUser, info)
+        profileUpdate(info)
           .then(() => setLoginUser(tryUser))
           .catch((error) => console.log(error.message));
       }
+      navigate('/');
       toast.success('User Registration Successful');
     } catch (error) {
       setError(error.message);
@@ -43,6 +61,8 @@ const Registration = () => {
       const userData = result.user;
       if (userData) {
         setLoginUser(userData);
+        toast.success('User Login Successful');
+        navigate('/');
       }
     } catch (error) {
       toast.error(error.message);
@@ -116,7 +136,7 @@ const Registration = () => {
                         <label className="label">Name</label>
                         <input
                           type="text"
-                          className="input w-full"
+                          className="input w-full p-6"
                           placeholder="Name"
                           name="name"
                           required
@@ -124,7 +144,7 @@ const Registration = () => {
                         <label className="label">Photo Url</label>
                         <input
                           type="text"
-                          className="input w-full"
+                          className="input w-full p-6"
                           placeholder="Photo url"
                           name="photo"
                           required
@@ -132,19 +152,32 @@ const Registration = () => {
                         <label className="label">Email</label>
                         <input
                           type="email"
-                          className="input w-full"
+                          className="input w-full p-6"
                           placeholder="Email"
                           name="email"
                           required
                         />
                         <label className="label">Password</label>
-                        <input
-                          type="password"
-                          className="input w-full"
-                          placeholder="Password"
-                          name="password"
-                          required
-                        />
+                        <div className="relative">
+                          <input
+                            type={show ? 'text' : 'password'}
+                            className="input w-full p-6"
+                            placeholder="Password"
+                            name="password"
+                            required
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShow(!show)}
+                            className="cursor-pointer absolute top-0 bottom-0 right-5 z-10"
+                          >
+                            {show ? (
+                              <FaEyeSlash className="text-xl"></FaEyeSlash>
+                            ) : (
+                              <FaEye className="text-xl"></FaEye>
+                            )}
+                          </button>
+                        </div>
                       </fieldset>
                     </div>
 

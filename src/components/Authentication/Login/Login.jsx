@@ -1,6 +1,8 @@
 import React, { use, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../../FirebaseContext/FirebaseContext';
+import { toast } from 'react-toastify';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
 const Login = () => {
   const {
@@ -15,6 +17,8 @@ const Login = () => {
   const navigate = useNavigate();
   const [loader, setLoader] = useState(false);
   const [error, setError] = useState('');
+  const [show, setShow] = useState(false);
+  const location = useLocation();
 
   const handelLoginWithGoogle = async () => {
     try {
@@ -22,6 +26,8 @@ const Login = () => {
       const userData = result.user;
       if (userData) {
         setLoginUser(userData);
+        toast.success('login Successful');
+        navigate(location.state || '/');
       }
     } catch (error) {
       toast.error(error.message);
@@ -38,7 +44,11 @@ const Login = () => {
     try {
       const result = await loginEmail(email, password);
       const user = result.user;
-      setLoginUser(user);
+      if (user) {
+        setLoginUser(user);
+        toast.success('login Successful');
+        navigate(location.state || '/');
+      }
     } catch (error) {
       setError(error.message);
     } finally {
@@ -128,14 +138,29 @@ const Login = () => {
                           placeholder="Email"
                           name="email"
                           ref={emailRef}
+                          required
                         />
                         <label className="label">Password</label>
-                        <input
-                          type="password"
-                          className="input w-full p-6"
-                          placeholder="Password"
-                          name="password"
-                        />
+                        <div className="relative">
+                          <input
+                            type={show ? 'text' : 'password'}
+                            className="input w-full p-6"
+                            placeholder="Password"
+                            name="password"
+                            required
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShow(!show)}
+                            className="cursor-pointer absolute top-0 bottom-0 right-5 z-10"
+                          >
+                            {show ? (
+                              <FaEyeSlash className="text-xl"></FaEyeSlash>
+                            ) : (
+                              <FaEye className="text-xl"></FaEye>
+                            )}
+                          </button>
+                        </div>
                       </fieldset>
                     </div>
                     <div>

@@ -6,6 +6,9 @@ import ToyInfo from '../components/ToyInfo/ToyInfo';
 import Login from '../components/Authentication/Login/Login';
 import Registration from '../components/Authentication/Registration/Registration';
 import PasswordReset from '../components/Authentication/PasswordReset/PasswordReset';
+import PriveteRoute from '../PrivateRoute/PriveteRoute';
+import AddToCard from '../components/AddToCard/AddToCard';
+import Profile from '../components/Profile/Profile';
 
 export const Router = createBrowserRouter([
   {
@@ -21,8 +24,28 @@ export const Router = createBrowserRouter([
         Component: Contact,
       },
       {
+        path: '/card',
+        element: (
+          <PriveteRoute>
+            <AddToCard></AddToCard>
+          </PriveteRoute>
+        ),
+      },
+      {
+        path: '/profile',
+        element: (
+          <PriveteRoute>
+            <Profile></Profile>
+          </PriveteRoute>
+        ),
+      },
+      {
         path: '/toys/:id',
-        Component: ToyInfo,
+        element: (
+          <PriveteRoute>
+            <ToyInfo></ToyInfo>
+          </PriveteRoute>
+        ),
       },
       {
         path: '/login',

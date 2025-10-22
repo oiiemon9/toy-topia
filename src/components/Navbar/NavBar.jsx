@@ -28,6 +28,28 @@ const NavBar = () => {
           Contact
         </NavLink>
       </li>
+      <li>
+        <NavLink
+          to="/card"
+          className={({ isActive }) =>
+            `${isActive && 'bg-green-600 text-white'} `
+          }
+        >
+          Card
+        </NavLink>
+      </li>
+      {loginUser && (
+        <li>
+          <NavLink
+            to="/profile"
+            className={({ isActive }) =>
+              `${isActive && 'bg-green-600 text-white'} `
+            }
+          >
+            Profile
+          </NavLink>
+        </li>
+      )}
     </>
   );
 

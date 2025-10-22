@@ -23,8 +23,8 @@ const FirebaseContext = ({ children }) => {
   const registrationWithEmail = (email, password) => {
     return createUserWithEmailAndPassword(auth, email, password);
   };
-  const profileUpdate = (user, info) => {
-    return updateProfile(user, info);
+  const profileUpdate = (info) => {
+    return updateProfile(auth.currentUser, info);
   };
   const googleLogin = () => {
     return signInWithPopup(auth, googleProvider);
