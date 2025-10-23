@@ -31,7 +31,7 @@ const Slider = () => {
     >
       <SwiperSlide>
         <div
-          className="h-[90vh] bg-center bg-cover bg-no-repeat bg-black/40"
+          className="h-[300px] md:h-[500px] lg:h-[90vh] bg-center bg-cover bg-no-repeat bg-black/40"
           style={{
             backgroundImage: `url(${img1})`,
             backgroundBlendMode: 'overlay',
@@ -39,7 +39,7 @@ const Slider = () => {
         >
           <div className="max-w-[1440px] mx-auto px-2 h-full">
             <div className=" flex justify-center items-center h-full flex-col gap-5">
-              <h1 className="text-6xl font-bold text-white text-shadow-lg/30">
+              <h1 className="text-2xl md:text-6xl font-bold text-white text-shadow-lg/30">
                 Discover the Magic of Play!
               </h1>
               <p className="text-white max-w-3xl text-center ">
@@ -56,7 +56,7 @@ const Slider = () => {
       </SwiperSlide>
       <SwiperSlide>
         <div
-          className="h-[90vh] bg-center bg-cover bg-no-repeat bg-black/40"
+          className="h-[300px] md:h-[500px] lg:h-[90vh] bg-center bg-cover bg-no-repeat bg-black/40"
           style={{
             backgroundImage: `url(${img2})`,
             backgroundBlendMode: 'overlay',
@@ -64,7 +64,7 @@ const Slider = () => {
         >
           <div className="max-w-[1440px] mx-auto px-2 h-full">
             <div className=" flex justify-center items-center h-full flex-col gap-5">
-              <h1 className="text-6xl font-bold text-white text-shadow-lg/30">
+              <h1 className="text-2xl md:text-6xl font-bold text-white text-shadow-lg/30">
                 Top Trending Toys of the Year!
               </h1>
               <p className="text-white max-w-3xl text-center ">
@@ -81,7 +81,7 @@ const Slider = () => {
       </SwiperSlide>
       <SwiperSlide>
         <div
-          className="h-[90vh] bg-center bg-cover bg-no-repeat bg-black/40"
+          className="h-[300px] md:h-[500px] lg:h-[90vh] bg-center bg-cover bg-no-repeat bg-black/40"
           style={{
             backgroundImage: `url(${img3})`,
             backgroundBlendMode: 'overlay',
@@ -89,7 +89,7 @@ const Slider = () => {
         >
           <div className="max-w-[1440px] mx-auto px-2 h-full">
             <div className=" flex justify-center items-center h-full flex-col gap-5">
-              <h1 className="text-6xl font-bold text-white text-shadow-lg/30">
+              <h1 className="text-2xl md:text-6xl font-bold text-white text-shadow-lg/30">
                 Learning is Fun!
               </h1>
               <p className="text-white max-w-3xl text-center ">
