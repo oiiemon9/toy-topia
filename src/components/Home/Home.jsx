@@ -5,6 +5,7 @@ import Slider from './Slider/Slider';
 import Category from './Category/Category';
 import BestOffer from './BestOffer/BestOffer';
 import UpTo50 from './UpTo50/UpTo50';
+import Join from './Join/Join';
 
 const toysData = fetch('/data.json').then((res) => res.json());
 const toysDataPromises = fetch('/data.json').then((res) => res.json());
@@ -21,6 +22,7 @@ const Home = () => {
       </Suspense>
       <BestOffer></BestOffer>
       <UpTo50></UpTo50>
+      <Join></Join>
     </div>
   );
 };

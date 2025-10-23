@@ -22,11 +22,12 @@ const BestOffer = () => {
           <div className=" h-full w-full">
             <img className="h-full w-full object-cover" src={img1} alt="" />
           </div>
-          <div className="absolute top-0 right-0 h-64 w-64">
+          <div className="absolute top-0 right-0 h-44 w-44 md:h-64 md:w-64">
             <img className="h-full w-full" src={hotsale} alt="" />
           </div>
-          <h1 className="absolute top-24 right-60 flex flex-col  items-center text-4xl font-bold text-rose-500 text-shadow-lg">
-            <span className="text-6xl">30% 🎉</span> <span> OFF</span>
+          <h1 className="absolute top-16 md:top-24 right-44 md:right-60 flex flex-col  items-center text-4xl font-bold text-rose-500 text-shadow-lg">
+            <span className="text-4xl md:text-6xl">30% 🎉</span>{' '}
+            <span> OFF</span>
           </h1>
           <div className="absolute bottom-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0)_100%)] p-4 space-y-4">
             <h1 className="text-4xl font-bold">Lego Classic Bricks</h1>
@@ -56,7 +57,7 @@ const BestOffer = () => {
               alt=""
             />
           </div>
-          <div className="absolute top-2 right-2 w-44 md:w-64 lg:w-44 xl:w-64">
+          <div className="absolute top-2 right-2 w-32 md:w-64 lg:w-44 xl:w-64">
             <img src={off} alt="" />
           </div>
           <div className="absolute bottom-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0)_100%)] p-4 space-y-2">
@@ -82,7 +83,7 @@ const BestOffer = () => {
           <div className="h-full w-full">
             <img className="h-full w-full object-cover " src={img3} alt="" />
           </div>
-          <div className="absolute top-0 left-16 md:left-24 w-56 md:w-64 lg:w-44 xl:w-56">
+          <div className="absolute top-0 left-5 md:left-24 w-56 md:w-64 lg:w-44 xl:w-56">
             <img src={off} alt="" />
           </div>
           <div className="absolute bottom-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0)_100%)] p-4 space-y-2">

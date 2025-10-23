@@ -33,21 +33,21 @@ const UpTo50 = () => {
                     );
                   } else {
                     return (
-                      <div className="flex gap-4 text-3xl font-bold text-gray-800">
+                      <div className="flex gap-2 text-3xl font-bold text-gray-800">
                         <div className="flex flex-col items-center">
-                          <span className=" px-4 py-2 text-green-500">
+                          <span className=" px-2 py-1 text-green-500">
                             {String(days).padStart(2, '0')}
                           </span>
                           <span className="text-xs text-white mt-1">Days</span>
                         </div>
                         <div className="flex flex-col items-center">
-                          <span className=" px-4 py-2 text-green-500">
+                          <span className=" px-2 py-1 text-green-500">
                             {String(hours).padStart(2, '0')}
                           </span>
                           <span className="text-xs text-white mt-1">Hours</span>
                         </div>
                         <div className="flex flex-col items-center">
-                          <span className=" px-4 py-2 text-green-500">
+                          <span className=" px-2 py-1 text-green-500">
                             {String(minutes).padStart(2, '0')}
                           </span>
                           <span className="text-xs text-white mt-1">
@@ -55,7 +55,7 @@ const UpTo50 = () => {
                           </span>
                         </div>
                         <div className="flex flex-col items-center">
-                          <span className=" px-4 py-2 text-green-500">
+                          <span className=" px-2 py-1 text-green-500">
                             {String(seconds).padStart(2, '0')}
                           </span>
                           <span className="text-xs text-white mt-1">
