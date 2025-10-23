@@ -24,14 +24,14 @@ const Category = ({ toysDataPromises }) => {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mt-10 gap-5 gap-y-10">
         {subCategory.map((result, i) => (
           <div key={i} className="flex justify-center">
-            <div className="relative bg-white border border-gray-300 hover:border-[#632EE3] w-full px-3 py-10 rounded-2xl flex items-center justify-center gap-2 hover:shadow-lg hover:-translate-y-1 shadow-[#632EE3] transition-all duration-300">
+            <div className="relative bg-white border border-gray-300 hover:border-[#632EE3] w-full px-3 py-4 md:py-10 rounded-2xl flex flex-col md:flex-row items-center justify-center gap-2 hover:shadow-lg hover:-translate-y-1 shadow-[#632EE3] transition-all duration-300">
               <div className="w-16 h-16">
                 <img
                   className="h-full w-full  rounded-full object-contain"
                   src={result.categoryImg}
                 />
               </div>
-              <button className="text-lg font-semibold  hover:bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] hover:text-transparent bg-clip-text  cursor-pointer">
+              <button className="md:text-lg font-semibold  hover:bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] hover:text-transparent bg-clip-text  cursor-pointer">
                 {result.subCategory}
               </button>
             </div>

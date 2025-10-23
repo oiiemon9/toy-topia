@@ -1,0 +1,107 @@
+import React from 'react';
+import img1 from '../../../assets/offer1.jpg';
+import img2 from '../../../assets/offer2.jpg';
+import img3 from '../../../assets/offer3.jpg';
+import off from '../../../assets/20off.png';
+import hotsale from '../../../assets/hotsale.png';
+import { Link } from 'react-router';
+
+const BestOffer = () => {
+  return (
+    <div className="max-w-[1440px] mx-auto px-2 mb-10">
+      <div className="flex flex-col items-center justify-center mt-20 pb-10">
+        <h2 className="text-4xl font-bold bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] text-transparent bg-clip-text p-4">
+          Best Offer For You
+        </h2>
+        <p className="text-lg">
+          Big fun, small prices – your best deals are here!
+        </p>
+      </div>
+      <div className="grid grid-cols-2 grid-rows-2 gap-10 h-[800px]">
+        <div className="col-span-1 row-span-2 relative  rounded-2xl overflow-hidden">
+          <div className=" h-full w-full">
+            <img className="h-full w-full object-cover" src={img1} alt="" />
+          </div>
+          <div className="absolute top-0 right-0 h-64 w-64">
+            <img className="h-full w-full" src={hotsale} alt="" />
+          </div>
+          <h1 className="absolute top-24 right-0 left-0 flex flex-col  items-center text-4xl font-bold text-rose-500 text-shadow-lg">
+            <span className="text-6xl">30% 🎉</span> <span> OFF</span>
+          </h1>
+          <div className="absolute bottom-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0)_100%)] p-4 space-y-4">
+            <h1 className="text-4xl font-bold">Lego Classic Bricks</h1>
+            <p className="text-white">
+              Unleash your child’s creativity with the Lego Classic Bricks set!
+              🧠✨ Packed with colorful, high-quality Lego pieces, this classic
+              collection lets kids build anything they can imagine — from simple
+              houses to incredible vehicles and animals. Perfect for young
+              builders, it helps develop problem-solving skills, fine motor
+              control, and creative thinking.
+            </p>
+            <div className="flex justify-center">
+              <Link
+                to="/toys/1"
+                className="btn bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white rounded-2xl h-12 shadow-none border-none max-w-[200px] w-full"
+              >
+                View more
+              </Link>
+            </div>
+          </div>
+        </div>
+        <div className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden">
+          <div className="h-full w-full">
+            <img className="h-full w-full object-cover " src={img2} alt="" />
+          </div>
+          <div className="absolute top-2 right-2 w-64">
+            <img src={off} alt="" />
+          </div>
+          <div className="absolute bottom-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0)_100%)] p-4 space-y-2">
+            <h1 className="text-2xl font-bold">Nerf Elite Blaster</h1>
+            <p className="text-white">
+              Built for speed and accuracy, this blaster delivers
+              high-performance foam dart action that keeps the fun going for
+              hours. Whether it’s indoor target practice or outdoor team
+              battles, the Nerf Elite Blaster ensures every shot hits with style
+              and power.
+            </p>
+            <div className="flex justify-center">
+              <Link
+                to="/toys/4"
+                className="btn bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white rounded-2xl h-10 shadow-none border-none max-w-[200px] w-full"
+              >
+                View more
+              </Link>
+            </div>
+          </div>
+        </div>
+        <div className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden">
+          <div className="h-full w-full">
+            <img className="h-full w-full object-cover " src={img3} alt="" />
+          </div>
+          <div className="absolute top-0 left-24 w-56">
+            <img src={off} alt="" />
+          </div>
+          <div className="absolute bottom-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0)_100%)] p-4 space-y-2">
+            <h1 className="text-2xl font-bold">Melissa & Doug Wooden Puzzle</h1>
+            <p className="text-white">
+              Designed to spark curiosity and develop problem-solving skills,
+              this beautifully crafted wooden puzzle helps kids recognize
+              shapes, colors, and patterns while keeping their little hands
+              busy.
+            </p>
+            <div className="flex justify-center">
+              <Link
+                to="/toys/5"
+                className="btn bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white rounded-2xl h-10 shadow-none border-none max-w-[200px] w-full"
+              >
+                View more
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default BestOffer;
