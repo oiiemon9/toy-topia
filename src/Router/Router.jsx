@@ -9,6 +9,7 @@ import PasswordReset from '../components/Authentication/PasswordReset/PasswordRe
 import PriveteRoute from '../PrivateRoute/PriveteRoute';
 import AddToCard from '../components/AddToCard/AddToCard';
 import Profile from '../components/Profile/Profile';
+import Error from '../components/Error/Error';
 
 export const Router = createBrowserRouter([
   {
@@ -60,5 +61,9 @@ export const Router = createBrowserRouter([
         Component: PasswordReset,
       },
     ],
+  },
+  {
+    path: '/*',
+    element: <Error></Error>,
   },
 ]);
