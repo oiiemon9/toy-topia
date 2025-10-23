@@ -2,9 +2,10 @@ import React, { use, useState } from 'react';
 import { AuthContext } from '../../FirebaseContext/FirebaseContext';
 import { toast } from 'react-toastify';
 import blackProfile from '../../assets/download (13).png';
+import { Link } from 'react-router';
 
 const Profile = () => {
-  const { loginUser, setLoginUser, profileUpdate } = use(AuthContext);
+  const { loginUser, setLoginUser, profileUpdate, logout } = use(AuthContext);
   const [edit, setEdit] = useState(true);
   const { photoURL, displayName, email } = loginUser;
 
@@ -35,9 +36,15 @@ const Profile = () => {
       })
       .catch((error) => console.log(error));
   };
+  const handelSignOut = () => {
+    logout()
+      .then(() => toast.success('Sign-out successful.'))
+      .catch((error) => toast.error(error.message));
+  };
 
   return (
     <div className="max-w-[1440px] px-2  py-10 mx-auto">
+      <title>Profile - Toy Topia</title>
       <div className="flex justify-center">
         <div className="bg-white rounded-2xl border border-gray-300 max-w-3xl w-full overflow-hidden pb-10">
           <div className="flex flex-col items-center gap-2">
@@ -77,10 +84,16 @@ const Profile = () => {
               >
                 Edit profile
               </button>
-              <button className="btn w-fit bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] text-white">
+              <Link
+                to="/password-reset"
+                className="btn w-fit bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] text-white"
+              >
                 Password reset
-              </button>
-              <button className="btn w-fit bg-red-800 text-white">
+              </Link>
+              <button
+                onClick={handelSignOut}
+                className="btn w-fit bg-red-800 text-white"
+              >
                 Log out
               </button>
             </div>

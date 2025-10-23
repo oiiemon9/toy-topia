@@ -58,6 +58,10 @@ const ToyInfo = () => {
     return;
   }, []);
 
+  if (toy) {
+    document.title = `${toy?.toyName} - Toy Topia`;
+  }
+
   if (toy && !offerPrice) {
     const discountPrice = (toy.price * toy.discount) / 100;
     const newPrice = toy.price - discountPrice;
@@ -99,7 +103,7 @@ const ToyInfo = () => {
   if (found === 'notFound') {
     return <Navigate to="/toy-not-found"></Navigate>;
   }
-  console.log(toy3);
+  console.log(toy);
 
   return (
     <div className="max-w-[1440px] mx-auto px-2 my-10">
@@ -189,8 +193,11 @@ const ToyInfo = () => {
                     <h4 className="text-2xl font-bold">
                       Total Review ({review.length})
                     </h4>
-                    {review.map((res) => (
-                      <div className="bg-white rounded-2xl border border-gray-200 p-4 mt-5">
+                    {review.map((res, i) => (
+                      <div
+                        key={i}
+                        className="bg-white rounded-2xl border border-gray-200 p-4 mt-5"
+                      >
                         <div className="flex gap-2">
                           <div className="h-12 w-12 ">
                             <img
@@ -262,8 +269,8 @@ const ToyInfo = () => {
               <h4 className="text-xl font-bold">Related Product</h4>
 
               <div className="space-y-5 mt-5">
-                {toy3.map((related) => (
-                  <div className="card bg-base-100 shadow-sm relative">
+                {toy3.map((related, i) => (
+                  <div key={i} className="card bg-base-100 shadow-sm relative">
                     <figure className="w-full h-64 px-5 pt-5">
                       <img
                         src={related.pictureURL}

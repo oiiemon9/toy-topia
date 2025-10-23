@@ -20,6 +20,7 @@ const PasswordReset = () => {
   };
   return (
     <div className="max-w-[1440px] px-2  py-10 mx-auto flex justify-center">
+      <title>Password Reset - Toy Topia</title>
       <form onSubmit={handelResetPassword}>
         <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 shadow-2xl">
           <legend className="fieldset-legend">Forget password</legend>

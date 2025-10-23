@@ -4,6 +4,7 @@ import { AuthContext } from '../../FirebaseContext/FirebaseContext';
 import { toast } from 'react-toastify';
 
 import blackProfile from '../../assets/download (13).png';
+import toytopia from '../../assets/toytopia.png';
 
 const NavBar = () => {
   const { loginUser, authLoader, logout } = use(AuthContext);
@@ -74,7 +75,7 @@ const NavBar = () => {
   };
 
   return (
-    <div className="bg-base-100 shadow-sm">
+    <div className="bg-base-100 shadow-sm ">
       <div className="navbar  max-w-[1440px] mx-auto px-2 h-20">
         <div className="navbar-start">
           <div className="dropdown">
@@ -102,7 +103,9 @@ const NavBar = () => {
               {navLinks}
             </ul>
           </div>
-          <a className="btn btn-ghost text-xl">ToyTopia</a>
+          <Link to="/" className="h-20">
+            <img className="w-full h-full" src={toytopia} alt="" />
+          </Link>
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1 gap-2">{navLinks}</ul>
@@ -117,11 +120,11 @@ const NavBar = () => {
                   <Link
                     to="/profile"
                     className="w-16 h-16 tooltip tooltip-bottom bg-gray-100 rounded-full p-1  border border-gray-200 hover:bg-gray-200 hover:border-gray-300"
-                    data-tip={loginUser.displayName}
+                    data-tip={loginUser?.displayName && loginUser?.displayName}
                   >
                     <img
                       className="h-full w-full rounded-full object-cover cursor-pointer"
-                      src={loginUser.photoURL || blackProfile}
+                      src={loginUser?.photoURL || blackProfile}
                       onError={(e) => {
                         e.target.onerror = null;
                         e.target.src = blackProfile;
