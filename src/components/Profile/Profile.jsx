@@ -39,13 +39,13 @@ const Profile = () => {
   return (
     <div className="max-w-[1440px] px-2  py-10 mx-auto">
       <div className="flex justify-center">
-        <div className="bg-white rounded-2xl border border-gray-300 max-w-3xl w-full overflow-hidden">
+        <div className="bg-white rounded-2xl border border-gray-300 max-w-3xl w-full overflow-hidden pb-10">
           <div className="flex flex-col items-center gap-2">
-            <div className="relative flex w-full justify-center items-center h-64">
-              <div className="z-10 flex items-center gap-5">
-                <div className="w-28 h-28 p-2 bg-gray-200 rounded">
+            <div className="relative flex w-full justify-center items-center min-h-64 px-2">
+              <div className="z-10 flex flex-col md:flex-row items-center gap-5 mt-2">
+                <div className="w-24 h-24 md:w-28 md:h-28 p-2 bg-gray-200 rounded">
                   <img
-                    className="h-full w-full object-cover rounded "
+                    className="h-full w-full object-contain rounded"
                     src={photoURL || blackProfile}
                     onError={(e) => {
                       e.target.onerror = null;
@@ -53,8 +53,8 @@ const Profile = () => {
                     }}
                   />
                 </div>
-                <div className="space-y-10 text-center">
-                  <div className="text-white">
+                <div className="  md:space-y-10 text-center">
+                  <div className="md:text-white">
                     <h2 className="text-xl font-bold">{displayName}</h2>
                     <h2 className="">Email: {email || 'null'}</h2>
                   </div>
