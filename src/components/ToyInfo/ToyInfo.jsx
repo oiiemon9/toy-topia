@@ -72,7 +72,7 @@ const ToyInfo = () => {
       ) : (
         toy && (
           <div>
-            <div className="flex items-center gap-10">
+            <div className="flex flex-col lg:flex-row items-center gap-10">
               <div className="flex-1">
                 <div className="h-[500px] border border-gray-200 rounded-2xl overflow-hidden">
                   <img
@@ -92,7 +92,7 @@ const ToyInfo = () => {
                   {toy?.description}
                 </p>
 
-                <div className="flex gap-10">
+                <div className="flex gap-2 lg:gap-10">
                   <div>
                     <p>
                       {' '}
@@ -108,7 +108,11 @@ const ToyInfo = () => {
                         value={toy?.rating}
                         readOnly
                       />{' '}
-                      <p> {toy?.rating} Rating</p>
+                      <p>
+                        {' '}
+                        ({toy?.rating}){' '}
+                        <span className="hidden md:flex">Rating</span>
+                      </p>
                     </div>
                     <div className="badge badge-soft badge-primary">
                       {toy?.subCategory}
@@ -135,7 +139,7 @@ const ToyInfo = () => {
             </div>
             <div className="divider my-10"></div>
             <div className="grid grid-cols-4 gap-5">
-              <div className="col-span-3">
+              <div className="col-span-4 lg:col-span-3">
                 <div>
                   {review.length ? (
                     <div>
@@ -211,7 +215,7 @@ const ToyInfo = () => {
                   </form>
                 </div>
               </div>
-              <div className="col-span-1">
+              <div className="col-span-4 lg:col-span-1">
                 Lorem ipsum dolor sit amet, consectetur adipisicing elit.
                 Veritatis earum aut doloremque nulla velit! Error asperiores
                 nesciunt est? Dolores aspernatur porro assumenda adipisci odit
