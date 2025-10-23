@@ -1,27 +1,43 @@
 import React, { use, useEffect, useState } from 'react';
-import { Navigate, useLoaderData, useParams } from 'react-router';
+import {
+  Link,
+  Navigate,
+  useLoaderData,
+  useNavigate,
+  useParams,
+} from 'react-router';
 import Loading from '../Loading/Loading';
 import { Rating } from '@smastrom/react-rating';
 import '@smastrom/react-rating/style.css';
 import { toast } from 'react-toastify';
 import blackimg from '../../assets/download (13).png';
 import { CardDataContext } from '../../CardContext/CardContext';
-import Error from '../Error/Error';
+import { TbListDetails } from 'react-icons/tb';
 
 const ToyInfo = () => {
   const { id } = useParams();
+  const [relatedId, setRelatedId] = useState();
   const [toy, setToy] = useState('');
+  const [toy3, setToy3] = useState();
   const [found, setFound] = useState('');
   const [loader, setLoader] = useState(false);
   const [rating, setRating] = useState();
   const [review, setReview] = useState([]);
   const { toyId, setToyId } = use(CardDataContext);
+  const [offerPrice, setOfferPrice] = useState();
+  const navigate = useNavigate();
+
   useEffect(() => {
     setLoader(true);
     const dataLoad = async () => {
       try {
         const dataFetch = await fetch('/data.json');
         const dataJson = await dataFetch.json();
+        if (dataJson) {
+          const data3 = dataJson.filter((res) => res.toyId < 4);
+          setToy3(data3);
+        }
+
         const currentData = dataJson.find(
           (res) => parseInt(res.toyId) === parseInt(id)
         );
@@ -36,9 +52,17 @@ const ToyInfo = () => {
         setLoader(false);
       }
     };
+
     dataLoad();
+
     return;
   }, []);
+
+  if (toy && !offerPrice) {
+    const discountPrice = (toy.price * toy.discount) / 100;
+    const newPrice = toy.price - discountPrice;
+    setOfferPrice(newPrice.toFixed(2));
+  }
 
   const handelRating = (e) => {
     e.preventDefault();
@@ -75,6 +99,7 @@ const ToyInfo = () => {
   if (found === 'notFound') {
     return <Navigate to="/toy-not-found"></Navigate>;
   }
+  console.log(toy3);
 
   return (
     <div className="max-w-[1440px] mx-auto px-2 my-10">
@@ -132,7 +157,19 @@ const ToyInfo = () => {
                 </div>
               </div>
 
-              <p className="text-4xl font-semibold">${toy?.price}</p>
+              {toy.discount ? (
+                <div className="flex  gap-2">
+                  <div>
+                    <p className="text-lg text-gray-400 font-bold line-through w-fit">
+                      ${toy?.price}
+                    </p>
+                  </div>
+                  <p className="text-4xl font-bold">${offerPrice}</p>
+                </div>
+              ) : (
+                <p className="text-4xl font-semibold">${toy?.price}</p>
+              )}
+
               <div>
                 <button
                   onClick={handelAddCard}
@@ -222,10 +259,67 @@ const ToyInfo = () => {
               </div>
             </div>
             <div className="col-span-4 lg:col-span-1">
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-              Veritatis earum aut doloremque nulla velit! Error asperiores
-              nesciunt est? Dolores aspernatur porro assumenda adipisci odit
-              beatae sapiente ipsum asperiores aut dolore.
+              <h4 className="text-xl font-bold">Related Product</h4>
+
+              <div className="space-y-5 mt-5">
+                {toy3.map((related) => (
+                  <div className="card bg-base-100 shadow-sm relative">
+                    <figure className="w-full h-64 px-5 pt-5">
+                      <img
+                        src={related.pictureURL}
+                        className="w-full h-full object-contain"
+                        alt="Shoes"
+                      />
+                    </figure>
+                    <div className="card-body">
+                      <h2 className="card-title text-xl">{related.toyName}</h2>
+                      <div className="flex items-center">
+                        <Rating
+                          style={{ maxWidth: 130 }}
+                          value={related.rating}
+                          readOnly
+                        />
+                        <p>({related.rating})</p>
+                      </div>
+                      <div className="badge badge-soft badge-primary">
+                        Available Q: {related.availableQuantity}
+                      </div>
+
+                      {related.discount ? (
+                        <div className="flex  gap-2">
+                          <div>
+                            <p className="text-lg text-gray-400 font-bold line-through w-fit">
+                              ${related.price}
+                            </p>
+                          </div>
+                          <p className="text-2xl font-bold">
+                            ${related.offerPrice}
+                          </p>
+                        </div>
+                      ) : (
+                        <p className="text-2xl font-bold">${related.price}</p>
+                      )}
+
+                      {/* <div className="card-actions justify-end">
+                        <button
+                          onClick={() => handelRelated(related.toyId)}
+                          // to={`/toys/${related.toyId}`}
+                          className="btn bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white rounded-2xl h-12 "
+                        >
+                          <TbListDetails className="text-2xl" /> View More
+                        </button>
+                      </div> */}
+                    </div>
+                    {related.discount ? (
+                      <p className="bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] text-white font-semibold  px-4 py-1 rounded-s-full absolute right-0 top-5 shadow-lg">
+                        {related.discount} OFF 🎉
+                      </p>
+                    ) : (
+                      ''
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

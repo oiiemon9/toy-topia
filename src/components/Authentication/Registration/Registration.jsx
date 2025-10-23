@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../../../FirebaseContext/FirebaseContext';
 import { toast } from 'react-toastify';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import registrationImg from '../../../assets/redistration.jpg';
 
 const Registration = () => {
   const { registrationWithEmail, profileUpdate, setLoginUser, googleLogin } =
@@ -20,6 +21,8 @@ const Registration = () => {
     const photoURL = form.photo.value;
     const email = form.email.value;
     const password = form.password.value;
+    const checkButton = form.remember.checked;
+
     if (password.length < 6) {
       setLoader(false);
       return setError('Password must be at least 6 characters long!');
@@ -33,6 +36,10 @@ const Registration = () => {
     if (!lowercase.test(password)) {
       setLoader(false);
       return setError('Password must contain at least one lowercase letter!');
+    }
+    if (!checkButton) {
+      setLoader(false);
+      return setError('Please accept terms and conditions');
     }
     const info = {
       displayName,
@@ -72,9 +79,9 @@ const Registration = () => {
   return (
     <div className="bg-linear-to-bl from-blue-100">
       <div className="max-w-[1440px] px-2  py-10 mx-auto">
-        <div className="grid items-center md:grid-cols-2 gap-8 lg:gap-12">
-          <div>
-            <div className="lg:max-w-lg lg:mx-auto lg:ms-0 ">
+        <div className="flex items-center flex-col md:flex-row gap-5">
+          <div className="flex-1 w-full">
+            <div className="lg:max-w-lg lg:mx-auto ">
               <div className="p-4 sm:p-7 flex flex-col bg-white rounded-2xl shadow-lg">
                 <div className="text-center">
                   <h1 className="block text-2xl font-bold text-gray-800">
@@ -185,7 +192,7 @@ const Registration = () => {
                       <div className="flex">
                         <input
                           id="remember-me"
-                          name="remember-me"
+                          name="remember"
                           type="checkbox"
                           className="shrink-0 mt-0.5 border-gray-200 rounded-sm text-blue-600 focus:ring-blue-500"
                         />
@@ -220,11 +227,12 @@ const Registration = () => {
               </div>
             </div>
           </div>
-          <div>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic vitae
-            incidunt aut sint doloribus cum animi porro fugiat voluptate eaque
-            dicta tenetur, asperiores nesciunt eveniet enim minima iusto veniam
-            facere!
+          <div className="h-[600px] w-full flex-1">
+            <img
+              className="h-full w-full object-cover rounded-2xl"
+              src={registrationImg}
+              alt=""
+            />
           </div>
         </div>
       </div>

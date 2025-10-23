@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../../FirebaseContext/FirebaseContext';
 import { toast } from 'react-toastify';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import loginImg from '../../../assets/login.jpg';
 
 const Login = () => {
   const {
@@ -63,17 +64,18 @@ const Login = () => {
   return (
     <div className="bg-linear-to-bl from-blue-100">
       <div className="max-w-[1440px] px-2  py-10 mx-auto">
-        <div className="grid items-center md:grid-cols-2 gap-8 lg:gap-12">
-          <div>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic vitae
-            incidunt aut sint doloribus cum animi porro fugiat voluptate eaque
-            dicta tenetur, asperiores nesciunt eveniet enim minima iusto veniam
-            facere!
+        <div className="flex items-center flex-col-reverse md:flex-row gap-5">
+          <div className="h-[600px] w-full flex-1">
+            <img
+              className="h-full w-full object-cover rounded-2xl"
+              src={loginImg}
+              alt=""
+            />
           </div>
 
-          <div>
-            <div className="lg:max-w-lg lg:mx-auto lg:me-0 ms-auto">
-              <div className="p-4 sm:p-7 flex flex-col bg-white rounded-2xl shadow-lg">
+          <div className="flex-1 w-full">
+            <div className="lg:max-w-lg lg:mx-auto ">
+              <div className="p-4 sm:p-7 flex flex-col bg-white rounded-2xl shadow-lg ">
                 <div className="text-center">
                   <h1 className="block text-2xl font-bold text-gray-800">
                     Login
