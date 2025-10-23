@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import '@smastrom/react-rating/style.css';
 import { TbListDetails } from 'react-icons/tb';
+import { motion } from 'framer-motion';
 
 const Toy = ({ toy }) => {
   const {
@@ -22,7 +23,13 @@ const Toy = ({ toy }) => {
     setOfferPrice(newPrice.toFixed(2));
   }, []);
   return (
-    <div className="card bg-base-100 shadow-sm relative">
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease: 'easeInOut' }}
+      viewport={{ once: true, amount: 0.3 }}
+      className="card bg-base-100 shadow-sm relative"
+    >
       <figure className="w-full h-96 px-5 pt-5">
         <img
           src={pictureURL}
@@ -69,7 +76,7 @@ const Toy = ({ toy }) => {
       ) : (
         ''
       )}
-    </div>
+    </motion.div>
   );
 };
 

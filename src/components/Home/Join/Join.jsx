@@ -1,12 +1,19 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
 const Join = () => {
   return (
     <div className="max-w-[1440px] mx-auto px-2">
       <div className=" p-2 bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] rounded-2xl py-10 flex flex-col justify-center items-center gap-5 my-20">
-        <h1 className="text-white text-2xl md:text-4xl font-bold">
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: 'easeInOut' }}
+          viewport={{ once: true, amount: 0.3 }}
+          className="text-white text-2xl md:text-4xl font-bold"
+        >
           Join For Best Offers
-        </h1>
+        </motion.h1>
 
         <p className="text-white/50 max-w-[300px] text-center">
           Subscribe now and enjoy special deals, flash sales, and top discounts

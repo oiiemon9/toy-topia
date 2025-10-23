@@ -1,6 +1,7 @@
 import React from 'react';
 import Countdown from 'react-countdown';
 import { Link } from 'react-router';
+import { motion } from 'framer-motion';
 
 const UpTo50 = () => {
   const offerEndTime = new Date('2030-12-12T23:59:59').getTime();
@@ -8,7 +9,13 @@ const UpTo50 = () => {
     <div className="my-20 py-20 bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)]">
       <div className="max-w-[1440px] mx-auto px-2">
         <div className="flex flex-col-reverse md:flex-row gap-5">
-          <div className="flex-1 flex justify-center items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: 'easeInOut' }}
+            viewport={{ once: true, amount: 0.3 }}
+            className="flex-1 flex justify-center items-center"
+          >
             <div className="space-y-4">
               <p className="text-yellow-400 text-lg">Season Finale Sale</p>
               <h1 className="text-4xl font-bold text-white">
@@ -75,15 +82,32 @@ const UpTo50 = () => {
                 View more
               </Link>
             </div>
-          </div>
+          </motion.div>
           <div className="flex-1">
-            <div>
-              <img
-                className="drop-shadow-lg"
-                src="https://i.postimg.cc/x1J1hqgd/download-24-Photoroom.png"
-                alt=""
-              />
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              viewport={{ once: true, amount: 0.3 }}
+            >
+              <motion.div
+                animate={{
+                  y: [0, -20, 0],
+                }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  repeatType: 'loop',
+                  ease: 'easeInOut',
+                }}
+              >
+                <img
+                  className="drop-shadow-lg"
+                  src="https://i.postimg.cc/x1J1hqgd/download-24-Photoroom.png"
+                  alt=""
+                />
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </div>
