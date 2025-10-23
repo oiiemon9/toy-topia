@@ -9,7 +9,7 @@ const dataPromises = fetch('/data.json').then((res) => res.json());
 const AddToCard = () => {
   return (
     <div className="max-w-[1440px] mx-auto px-2">
-      <div className="bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] mt-10 p-5 h-52 rounded-2xl flex items-center overflow-hidden relative justify-around">
+      <div className="bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] mt-10 p-5 md:h-52 rounded-2xl flex items-center overflow-hidden relative justify-around">
         <div className="breadcrumbs text-sm ">
           <ul>
             <li className="text-white">
