@@ -6,6 +6,7 @@ import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import registrationImg from '../../../assets/redistration.jpg';
 import { auth } from '../../../firebase/Firebase.init';
 import Loading from '../../Loading/Loading';
+import blackUser from '../../../assets/download (13).png';
 
 const Registration = () => {
   const {

@@ -25,7 +25,11 @@ const AddToCard = () => {
           </h4>
         </div>
         <div className="absolute right-0 h-full z-10">
-          <img className="h-full" src={cardImg} alt="" />
+          <img
+            className="h-full"
+            src="https://i.postimg.cc/C5ZVwLr5/5818494.png"
+            alt=""
+          />
         </div>
       </div>
       <div>

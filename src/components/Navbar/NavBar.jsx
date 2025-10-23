@@ -139,7 +139,10 @@ const NavBar = () => {
                   </button>
                 </div>
               ) : (
-                <Link to="login" className="btn">
+                <Link
+                  to="login"
+                  className="btn bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white"
+                >
                   Login
                 </Link>
               )}
