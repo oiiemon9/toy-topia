@@ -17,15 +17,15 @@ const BestOffer = () => {
           Big fun, small prices – your best deals are here!
         </p>
       </div>
-      <div className="grid grid-cols-2 grid-rows-2 gap-10 h-[800px]">
-        <div className="col-span-1 row-span-2 relative  rounded-2xl overflow-hidden">
+      <div className="grid grid-cols-2 grid-rows-2 gap-10  lg:h-[800px]">
+        <div className="col-span-2 lg:col-span-1 row-span-2 relative  rounded-2xl overflow-hidden h-[700px] lg:h-auto">
           <div className=" h-full w-full">
             <img className="h-full w-full object-cover" src={img1} alt="" />
           </div>
           <div className="absolute top-0 right-0 h-64 w-64">
             <img className="h-full w-full" src={hotsale} alt="" />
           </div>
-          <h1 className="absolute top-24 right-0 left-0 flex flex-col  items-center text-4xl font-bold text-rose-500 text-shadow-lg">
+          <h1 className="absolute top-24 right-60 flex flex-col  items-center text-4xl font-bold text-rose-500 text-shadow-lg">
             <span className="text-6xl">30% 🎉</span> <span> OFF</span>
           </h1>
           <div className="absolute bottom-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0)_100%)] p-4 space-y-4">
@@ -48,11 +48,15 @@ const BestOffer = () => {
             </div>
           </div>
         </div>
-        <div className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden">
+        <div className="col-span-2 lg:col-span-1 row-span-2 lg:row-span-1 relative rounded-2xl overflow-hidden h-[500px] lg:h-auto">
           <div className="h-full w-full">
-            <img className="h-full w-full object-cover " src={img2} alt="" />
+            <img
+              className="h-full w-full object-cover object-top "
+              src={img2}
+              alt=""
+            />
           </div>
-          <div className="absolute top-2 right-2 w-64">
+          <div className="absolute top-2 right-2 w-44 md:w-64 lg:w-44 xl:w-64">
             <img src={off} alt="" />
           </div>
           <div className="absolute bottom-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0)_100%)] p-4 space-y-2">
@@ -74,11 +78,11 @@ const BestOffer = () => {
             </div>
           </div>
         </div>
-        <div className="col-span-1 row-span-1 relative rounded-2xl overflow-hidden">
+        <div className="col-span-2 lg:col-span-1 row-span-2 lg:row-span-1 relative rounded-2xl overflow-hidden h-[500px] lg:h-auto">
           <div className="h-full w-full">
             <img className="h-full w-full object-cover " src={img3} alt="" />
           </div>
-          <div className="absolute top-0 left-24 w-56">
+          <div className="absolute top-0 left-16 md:left-24 w-56 md:w-64 lg:w-44 xl:w-56">
             <img src={off} alt="" />
           </div>
           <div className="absolute bottom-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0)_100%)] p-4 space-y-2">
