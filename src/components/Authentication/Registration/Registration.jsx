@@ -246,12 +246,13 @@ const Registration = () => {
                         <div className="ms-3">
                           <label htmlFor="remember-me" className="text-sm">
                             I accept the{' '}
-                            <button
+                            <Link
+                              to="/legal"
                               className="text-blue-600 decoration-2 hover:underline focus:outline-hidden focus:underline font-medium"
                               type="button"
                             >
                               Terms and Conditions
-                            </button>
+                            </Link>
                           </label>
                         </div>
                       </div>
