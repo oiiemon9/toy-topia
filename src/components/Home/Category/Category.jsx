@@ -21,7 +21,7 @@ const Category = ({ toysDataPromises }) => {
         </h2>
         <p className="text-lg">Most Visited Category in this website</p>
       </div>
-      <div className="grid grid-cols-5 mt-10 gap-5 gap-y-10">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mt-10 gap-5 gap-y-10">
         {subCategory.map((result, i) => (
           <div key={i} className="flex justify-center">
             <div className="relative bg-white border border-gray-300 hover:border-[#632EE3] w-full px-3 py-10 rounded-2xl flex items-center justify-center gap-2 hover:shadow-lg hover:-translate-y-1 shadow-[#632EE3] transition-all duration-300">
