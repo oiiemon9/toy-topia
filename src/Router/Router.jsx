@@ -66,4 +66,8 @@ export const Router = createBrowserRouter([
     path: '/*',
     element: <Error></Error>,
   },
+  {
+    path: '/toy-not-found',
+    element: <Error />,
+  },
 ]);

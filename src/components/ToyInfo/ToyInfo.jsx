@@ -1,15 +1,17 @@
 import React, { use, useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+import { Navigate, useLoaderData, useParams } from 'react-router';
 import Loading from '../Loading/Loading';
 import { Rating } from '@smastrom/react-rating';
 import '@smastrom/react-rating/style.css';
 import { toast } from 'react-toastify';
 import blackimg from '../../assets/download (13).png';
 import { CardDataContext } from '../../CardContext/CardContext';
+import Error from '../Error/Error';
 
 const ToyInfo = () => {
   const { id } = useParams();
   const [toy, setToy] = useState('');
+  const [found, setFound] = useState('');
   const [loader, setLoader] = useState(false);
   const [rating, setRating] = useState();
   const [review, setReview] = useState([]);
@@ -25,6 +27,8 @@ const ToyInfo = () => {
         );
         if (currentData) {
           setToy(currentData);
+        } else {
+          setFound('notFound');
         }
       } catch (error) {
         toast.error(error.message);
@@ -65,165 +69,168 @@ const ToyInfo = () => {
     toast.success(`${toy.toyName} add to card`);
   };
 
+  if (loader) {
+    return <Loading></Loading>;
+  }
+  if (found === 'notFound') {
+    return <Navigate to="/toy-not-found"></Navigate>;
+  }
+
   return (
     <div className="max-w-[1440px] mx-auto px-2 my-10">
-      {loader ? (
-        <Loading></Loading>
-      ) : (
-        toy && (
-          <div>
-            <div className="flex flex-col lg:flex-row items-center gap-10">
-              <div className="flex-1">
-                <div className="h-[500px] border border-gray-200 rounded-2xl overflow-hidden">
-                  <img
-                    className="h-full w-full object-contain bg-white "
-                    src={toy.pictureURL}
-                    alt=""
-                  />
-                </div>
-              </div>
-              <div className="flex-1 space-y-5">
-                <h1 className="text-4xl font-bold">{toy?.toyName}</h1>
-                <p>
-                  {' '}
-                  <span className="text-lg font-semibold">
-                    Description:
-                  </span>{' '}
-                  {toy?.description}
-                </p>
-
-                <div className="flex gap-2 lg:gap-10">
-                  <div>
-                    <p>
-                      {' '}
-                      <span className="text-lg font-semibold">
-                        Available:{' '}
-                      </span>{' '}
-                      {toy?.availableQuantity}
-                    </p>
-                    <div className="flex items-center gap-2">
-                      {' '}
-                      <Rating
-                        style={{ maxWidth: 120 }}
-                        value={toy?.rating}
-                        readOnly
-                      />{' '}
-                      <p>
-                        {' '}
-                        ({toy?.rating}){' '}
-                        <span className="hidden md:flex">Rating</span>
-                      </p>
-                    </div>
-                    <div className="badge badge-soft badge-primary">
-                      {toy?.subCategory}
-                    </div>
-                  </div>
-                  <div className="divider divider-horizontal"></div>
-                  <div>
-                    <span className="text-lg font-semibold">Seller info: </span>{' '}
-                    <p className="text-green-600">{toy?.sellerName}</p>
-                    <p>Email: {toy?.sellerEmail}</p>
-                  </div>
-                </div>
-
-                <p className="text-4xl font-semibold">${toy?.price}</p>
-                <div>
-                  <button
-                    onClick={handelAddCard}
-                    className="btn bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-lg text-white max-w-40 w-full"
-                  >
-                    Add To Card
-                  </button>
-                </div>
+      {toy ? (
+        <div>
+          <div className="flex flex-col lg:flex-row items-center gap-10">
+            <div className="flex-1">
+              <div className="h-[500px] border border-gray-200 rounded-2xl overflow-hidden">
+                <img
+                  className="h-full w-full object-contain bg-white "
+                  src={toy.pictureURL}
+                  alt=""
+                />
               </div>
             </div>
-            <div className="divider my-10"></div>
-            <div className="grid grid-cols-4 gap-5">
-              <div className="col-span-4 lg:col-span-3">
+            <div className="flex-1 space-y-5">
+              <h1 className="text-4xl font-bold">{toy?.toyName}</h1>
+              <p>
+                {' '}
+                <span className="text-lg font-semibold">Description:</span>{' '}
+                {toy?.description}
+              </p>
+
+              <div className="flex gap-2 lg:gap-10">
                 <div>
-                  {review.length ? (
-                    <div>
-                      <h4 className="text-2xl font-bold">
-                        Total Review ({review.length})
-                      </h4>
-                      {review.map((res) => (
-                        <div className="bg-white rounded-2xl border border-gray-200 p-4 mt-5">
-                          <div className="flex gap-2">
-                            <div className="h-12 w-12 ">
-                              <img
-                                className="h-full w-full rounded-full"
-                                src={blackimg}
-                                alt=""
-                              />
-                            </div>
-                            <div>
-                              <p className="font-bold"> {res?.name}</p>
-                              <p className="text-gray-500"> {res?.email}</p>
-                            </div>
-                          </div>
-                          <div className="mt-2">
-                            <Rating
-                              style={{ maxWidth: 150 }}
-                              value={res?.rating}
-                              readOnly
-                            />
-                            <p className="text-gray-600">{res?.feedback}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    ''
-                  )}
+                  <p>
+                    {' '}
+                    <span className="text-lg font-semibold">
+                      Available:{' '}
+                    </span>{' '}
+                    {toy?.availableQuantity}
+                  </p>
+                  <div className="flex items-center gap-2">
+                    {' '}
+                    <Rating
+                      style={{ maxWidth: 120 }}
+                      value={toy?.rating}
+                      readOnly
+                    />{' '}
+                    <p>
+                      {' '}
+                      ({toy?.rating}){' '}
+                      <span className="hidden md:flex">Rating</span>
+                    </p>
+                  </div>
+                  <div className="badge badge-soft badge-primary">
+                    {toy?.subCategory}
+                  </div>
                 </div>
+                <div className="divider divider-horizontal"></div>
                 <div>
-                  <form onSubmit={handelRating}>
-                    <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
-                      <legend className="fieldset-legend">Review</legend>
-
-                      <label className="label">Name</label>
-                      <input
-                        type="text"
-                        className="input"
-                        name="name"
-                        placeholder="Name"
-                        required
-                      />
-                      <label className="label">Email</label>
-                      <input
-                        type="email"
-                        className="input"
-                        placeholder="Email"
-                        name="email"
-                        required
-                      />
-                      <label className="label">Rating</label>
-                      <Rating
-                        style={{ maxWidth: 180 }}
-                        value={rating}
-                        onChange={setRating}
-                      />
-
-                      <label className="label">feedback</label>
-                      <textarea
-                        name="feedback"
-                        className="w-full h-32 md:h-40 p-2 border border-gray-300 rounded-lg resize-none"
-                      />
-
-                      <button className="btn btn-neutral mt-4">Try Now</button>
-                    </fieldset>
-                  </form>
+                  <span className="text-lg font-semibold">Seller info: </span>{' '}
+                  <p className="text-green-600">{toy?.sellerName}</p>
+                  <p>Email: {toy?.sellerEmail}</p>
                 </div>
               </div>
-              <div className="col-span-4 lg:col-span-1">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                Veritatis earum aut doloremque nulla velit! Error asperiores
-                nesciunt est? Dolores aspernatur porro assumenda adipisci odit
-                beatae sapiente ipsum asperiores aut dolore.
+
+              <p className="text-4xl font-semibold">${toy?.price}</p>
+              <div>
+                <button
+                  onClick={handelAddCard}
+                  className="btn bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-lg text-white max-w-40 w-full"
+                >
+                  Add To Card
+                </button>
               </div>
             </div>
           </div>
-        )
+          <div className="divider my-10"></div>
+          <div className="grid grid-cols-4 gap-5">
+            <div className="col-span-4 lg:col-span-3">
+              <div>
+                {review.length ? (
+                  <div>
+                    <h4 className="text-2xl font-bold">
+                      Total Review ({review.length})
+                    </h4>
+                    {review.map((res) => (
+                      <div className="bg-white rounded-2xl border border-gray-200 p-4 mt-5">
+                        <div className="flex gap-2">
+                          <div className="h-12 w-12 ">
+                            <img
+                              className="h-full w-full rounded-full"
+                              src={blackimg}
+                              alt=""
+                            />
+                          </div>
+                          <div>
+                            <p className="font-bold"> {res?.name}</p>
+                            <p className="text-gray-500"> {res?.email}</p>
+                          </div>
+                        </div>
+                        <div className="mt-2">
+                          <Rating
+                            style={{ maxWidth: 150 }}
+                            value={res?.rating}
+                            readOnly
+                          />
+                          <p className="text-gray-600">{res?.feedback}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  ''
+                )}
+              </div>
+              <div>
+                <form onSubmit={handelRating}>
+                  <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
+                    <legend className="fieldset-legend">Review</legend>
+
+                    <label className="label">Name</label>
+                    <input
+                      type="text"
+                      className="input"
+                      name="name"
+                      placeholder="Name"
+                      required
+                    />
+                    <label className="label">Email</label>
+                    <input
+                      type="email"
+                      className="input"
+                      placeholder="Email"
+                      name="email"
+                      required
+                    />
+                    <label className="label">Rating</label>
+                    <Rating
+                      style={{ maxWidth: 180 }}
+                      value={rating}
+                      onChange={setRating}
+                    />
+
+                    <label className="label">feedback</label>
+                    <textarea
+                      name="feedback"
+                      className="w-full h-32 md:h-40 p-2 border border-gray-300 rounded-lg resize-none"
+                    />
+
+                    <button className="btn btn-neutral mt-4">Try Now</button>
+                  </fieldset>
+                </form>
+              </div>
+            </div>
+            <div className="col-span-4 lg:col-span-1">
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              Veritatis earum aut doloremque nulla velit! Error asperiores
+              nesciunt est? Dolores aspernatur porro assumenda adipisci odit
+              beatae sapiente ipsum asperiores aut dolore.
+            </div>
+          </div>
+        </div>
+      ) : (
+        ''
       )}
     </div>
   );
