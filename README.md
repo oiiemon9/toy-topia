@@ -4,8 +4,12 @@
 
 ## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The ToyTopia website includes various features. For example, a user can **view products**, and each product page is protected by a **private route** — if a user clicks on a product without being logged in, they will be redirected to the login page. After that, the user can **log in** or **register**. There are two login options: **email login** and **Google login**. Users can also **reset** their passwords. They can **contact** the admin and add products to their **cart**. There is also a **profile** page where users can view their information. This website is fully **responsive** for all devices.
 
-## Expanding the ESLint configuration
+## Npm Packages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Various npm packages have been installed in this website. Firstly, **React, Vite, React Router**, and **Tailwind CSS** have been used. Then, **Firebase** has been implemented for user authentication. **DaisyUI** is used along with Tailwind CSS. **React-Toastify** has been used to display beautiful toast notifications. For the slider section, **Swiper Slider** has been used. To display a countdown in one section, **React Countdown** has been implemented. **Framer Motion** has been used to add simple animations, and **React Icons** has been used for icons.
+
+## Live Link
+
+<a href="https://my-toy-topia.web.app/" target="_blank">https://my-toy-topia.web.app/</a>
