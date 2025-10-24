@@ -12,4 +12,6 @@ Various npm packages have been installed in this website. Firstly, **React, Vite
 
 ## Live Link
 
-<a href="https://my-toy-topia.web.app/" target="_blank">https://my-toy-topia.web.app/</a>
+<a href="https://my-toy-topia.web.app/">https://my-toy-topia.web.app/</a>
+<br/>
+<a href="https://incandescent-madeleine-efafe0.netlify.app/">https://incandescent-madeleine-efafe0.netlify.app/</a>
