@@ -103,7 +103,6 @@ const ToyInfo = () => {
   if (found === 'notFound') {
     return <Navigate to="/toy-not-found"></Navigate>;
   }
-  console.log(toy);
 
   return (
     <div className="max-w-[1440px] mx-auto px-2 my-10">
@@ -127,7 +126,7 @@ const ToyInfo = () => {
                 {toy?.description}
               </p>
 
-              <div className="flex gap-2 lg:gap-10">
+              <div className="flex flex-col-reverse md:flex-row gap-2 lg:gap-10">
                 <div>
                   <p>
                     {' '}
@@ -153,7 +152,7 @@ const ToyInfo = () => {
                     {toy?.subCategory}
                   </div>
                 </div>
-                <div className="divider divider-horizontal"></div>
+                <div className="divider divider-horizontal hidden md:flex"></div>
                 <div>
                   <span className="text-lg font-semibold">Seller info: </span>{' '}
                   <p className="text-green-600">{toy?.sellerName}</p>
