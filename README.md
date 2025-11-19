@@ -10,32 +10,7 @@ The ToyTopia website includes various features. For example, a user can **view p
 
 Various npm packages have been installed in this website. Firstly, **React, Vite, React Router**, and **Tailwind CSS** have been used. Then, **Firebase** has been implemented for user authentication. **DaisyUI** is used along with Tailwind CSS. **React-Toastify** has been used to display beautiful toast notifications. For the slider section, **Swiper Slider** has been used. To display a countdown in one section, **React Countdown** has been implemented. **Framer Motion** has been used to add simple animations, and **React Icons** has been used for icons..
 
-## How to Use
-
-Clone the repo and install dependencies:
-
-```bash
-git clone https://github.com/oiiemon9/toy-topia.git
-cd toy-topia
-npm install
-```
-
-Set up environment variables by creating a .env file in the root directory:
-
-```bash
-VITE_apiKey=****************
-VITE_authDomain=****************
-VITE_projectId=****************
-VITE_storageBucket=****************
-VITE_messagingSenderId=****************
-VITE_appId=****************
-```
-
-Run the application:
-
-```bash
-npm run dev
-```
+## how to use
 
 ## Live Link
 
