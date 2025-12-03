@@ -11,6 +11,7 @@ import AddToCard from '../components/AddToCard/AddToCard';
 import Profile from '../components/Profile/Profile';
 import Error from '../components/Error/Error';
 import Legal from '../components/Legal/Legal';
+import AllProducts from '../components/AllProducts/AllProducts';
 
 export const Router = createBrowserRouter([
   {
@@ -42,12 +43,12 @@ export const Router = createBrowserRouter([
         ),
       },
       {
+        path: 'all-products',
+        Component: AllProducts,
+      },
+      {
         path: '/toys/:id',
-        element: (
-          <PriveteRoute>
-            <ToyInfo></ToyInfo>
-          </PriveteRoute>
-        ),
+        element: <ToyInfo></ToyInfo>,
       },
       {
         path: '/login',

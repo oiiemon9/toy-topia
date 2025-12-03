@@ -26,6 +26,19 @@ const NavBar = () => {
       </li>
       <li>
         <NavLink
+          to="/all-products"
+          className={({ isActive }) =>
+            `${
+              isActive &&
+              'bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white'
+            } `
+          }
+        >
+          All Products
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
           to="/contact"
           className={({ isActive }) =>
             `${

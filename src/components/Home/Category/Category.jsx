@@ -53,7 +53,7 @@ const Category = ({ toysDataPromises }) => {
                   src={result.categoryImg}
                 />
               </div>
-              <button className="md:text-lg font-semibold  hover:bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] hover:text-transparent bg-clip-text  cursor-pointer">
+              <button className="md:text-lg font-semibold  hover:bg-[linear-gradient(160deg,rgba(99,46,227,1)_0%,rgba(159,98,242,1)_100%)] hover:text-transparent bg-clip-text  ">
                 {result.subCategory}
               </button>
             </div>

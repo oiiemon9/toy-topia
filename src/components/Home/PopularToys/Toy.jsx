@@ -30,14 +30,14 @@ const Toy = ({ toy }) => {
       viewport={{ once: true, amount: 0.3 }}
       className="card bg-base-100 shadow-sm relative"
     >
-      <figure className="w-full h-96 px-5 pt-5">
+      <figure className="w-full h-72 px-5 pt-5">
         <img
           src={pictureURL}
           className="w-full h-full object-contain"
           alt="Shoes"
         />
       </figure>
-      <div className="card-body">
+      <div className="card-body justify-between">
         <h2 className="card-title text-xl">{toyName}</h2>
         <div className="flex items-center">
           <Rating style={{ maxWidth: 130 }} value={rating} readOnly />
@@ -63,7 +63,7 @@ const Toy = ({ toy }) => {
         <div className="card-actions justify-end">
           <Link
             to={`/toys/${toyId}`}
-            className="btn bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white rounded-2xl h-12 "
+            className="btn bg-[linear-gradient(160deg,rgba(84,207,104,1)_0%,rgba(0,130,122,1)_100%)] text-white rounded-full h-12 "
           >
             <TbListDetails className="text-2xl" /> View More
           </Link>
