@@ -75,5 +75,4 @@ npm run dev
 ## Live Link
 
 <a href="https://my-toy-topia.web.app/">https://my-toy-topia.web.app/</a>
-<br/>
-<a href="https://incandescent-madeleine-efafe0.netlify.app/">https://incandescent-madeleine-efafe0.netlify.app/</a>
+
